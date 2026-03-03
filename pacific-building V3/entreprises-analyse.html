@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recherche d'Entreprises & Analyse Financière - PACIFIC BUILDING</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles-pages.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-content">
+            <a href="index.html" class="logo-container">
+                <svg class="logo-svg" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+                    <g>
+                        <path d="M 50 80 L 80 60 L 110 80 L 110 120 L 50 120 Z" fill="none" stroke="#004e7c" stroke-width="2.5"/>
+                        <rect x="65" y="90" width="10" height="30" fill="#004e7c"/>
+                        <rect x="85" y="90" width="10" height="30" fill="#004e7c"/>
+                        <text x="140" y="90" font-family="serif" font-size="36" font-weight="300" letter-spacing="8" fill="#004e7c">PACIFIC</text>
+                        <line x1="140" y1="100" x2="450" y2="100" stroke="#c9a961" stroke-width="1"/>
+                        <text x="140" y="130" font-family="serif" font-size="28" font-weight="300" letter-spacing="12" fill="#5a6169">BUILDING</text>
+                    </g>
+                </svg>
+            </a>
+            
+            <!-- Menu burger mobile -->
+            <button class="burger-menu" id="burgerBtn" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="etudes-projet.html">Études de Projet</a></li>
+                <li><a href="plans-permis.html">Plans & Permis</a></li>
+                <li><a href="entreprises-analyse.html" class="active">Entreprises & Analyse</a></li>
+                <li><a href="suivi-chantier.html">Suivi de Chantier</a></li>
+                <li><a href="rendez-vous.html">Rendez-vous</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="page-hero entreprises">
+        <div class="hero-content">
+            <p class="hero-label">ÉTAPE 3</p>
+            <h1>Recherche d'Entreprises<br>& Analyse Financière</h1>
+            <p class="hero-description">
+                Mise en relation avec des entreprises qualifiées et analyse objective des devis.
+            </p>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="intro-section">
+        <div class="container">
+            <h2>Gagnez du temps et de la sérénité</h2>
+            <p class="intro-text">
+                Trouver les bonnes entreprises et comparer objectivement leurs devis peut être un casse-tête. 
+                Notre réseau professionnel et notre expertise vous permettent d'accéder à des prestataires 
+                qualifiés et de faire le meilleur choix pour votre projet.
+            </p>
+            <p class="intro-text">
+                Nous restons neutres : vous gardez le contrôle total de vos décisions.
+            </p>
+        </div>
+    </section>
+
+    <!-- Process détaillé -->
+    <section class="process-section">
+        <div class="container">
+            <h2>Notre processus</h2>
+            
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-icon">🔍</div>
+                    <h3>1. Analyse de votre besoin</h3>
+                    <p>Compréhension précise de votre projet, de vos contraintes (budget, délais) et de vos attentes spécifiques.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-icon">🤝</div>
+                    <h3>2. Sélection des entreprises</h3>
+                    <p>Mise en relation avec plusieurs entreprises qualifiées de notre réseau professionnel. Entreprises vérifiées et adaptées à votre type de projet.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-icon">📨</div>
+                    <h3>3. Consultation</h3>
+                    <p>Envoi du dossier technique (DPGF si disponible) aux entreprises sélectionnées. Gestion de la communication et suivi des retours.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-icon">📊</div>
+                    <h3>4. Analyse comparative</h3>
+                    <p>Comparaison objective des devis reçus. Identification des écarts, points de vigilance et opportunités. Tableau comparatif clair.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-icon">💡</div>
+                    <h3>5. Conseil</h3>
+                    <p>Explications techniques sur les différences entre les offres. Conseil sans favoritisme - nous ne touchons aucune commission des entreprises.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-icon">✅</div>
+                    <h3>6. Votre décision</h3>
+                    <p>Vous choisissez l'entreprise selon VOS critères (prix, délais, feeling, références). Nous facilitons la mise en relation directe.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transparence -->
+    <section class="intro-section">
+        <div class="container">
+            <h2>Notre engagement de transparence</h2>
+            <div class="examples-grid" style="margin-top: 2rem;">
+                <div class="example-card">
+                    <h3>🚫 Aucun favoritisme</h3>
+                    <p>Nous ne touchons aucune commission des entreprises. Notre seule rémunération vient de vous, le client. Cela garantit notre totale objectivité.</p>
+                </div>
+
+                <div class="example-card">
+                    <h3>🎯 Vous décidez</h3>
+                    <p>Les critères de choix vous appartiennent. Nous vous donnons les éléments pour décider, mais c'est VOTRE choix final.</p>
+                </div>
+
+                <div class="example-card">
+                    <h3>🔒 Mise en relation directe</h3>
+                    <p>Une fois votre choix fait, vous contractez directement avec l'entreprise. Nous ne sommes pas intermédiaires dans le contrat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="container">
+            <h2>Questions fréquentes</h2>
+            
+            <div class="faq-item">
+                <h3>Combien d'entreprises consultez-vous ?</h3>
+                <p>Généralement, nous consultons <strong>entre 3 et 5 entreprises</strong>, selon la nature du projet. L'objectif est d'obtenir suffisamment de devis pour comparer, sans vous noyer sous trop de propositions.</p>
+                <p>Nous pouvons également proposer deux modes de consultation :</p>
+                <p><strong>Entreprise générale</strong> : une seule entreprise prend en charge l'ensemble du projet.</p>
+                <p><strong>Corps d'état séparés</strong> : chaque corps de métier est consulté indépendamment. Cette option peut permettre de <strong>réduire les coûts</strong>, mais elle nécessite de gérer la coordination et le <strong>suivi de chantier</strong> (étape 4), soit par nos soins, soit par vous-même.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Comment sélectionnez-vous les entreprises ?</h3>
+                <p>Nous travaillons avec un réseau d'entreprises qualifiées et vérifiées. La sélection se fait selon le type de travaux, la localisation du chantier et les spécialités requises.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Puis-je proposer mes propres entreprises ?</h3>
+                <p>Absolument ! Si vous avez déjà des entreprises en tête, nous pouvons les inclure dans la consultation et analyser leurs devis avec les autres.</p>
+            </div>
+
+
+            <div class="faq-item">
+                <h3>Que se passe-t-il après le choix de l'entreprise ?</h3>
+                <p>Vous signez directement avec l'entreprise choisie. Si vous souhaitez un suivi de chantier, nous proposons cette prestation (Étape 4).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Besoin d'aide pour choisir vos entreprises ?</h2>
+            <p>Contactez-nous pour bénéficier de notre réseau et expertise.</p>
+            <div class="cta-buttons">
+                <a href="index.html#contact" class="btn-primary">NOUS CONTACTER</a>
+            
+                <a href="suivi-chantier.html" class="btn-secondary">ÉTAPE SUIVANTE : SUIVI DE CHANTIER →</a>
+            
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 PACIFIC BUILDING</p>
+        <p style="margin-top: 0.5rem;">Économiste de la Construction</p>
+    </footer>
+
+    <script>
+        // Toggle menu burger
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const burgerBtn = document.getElementById('burgerBtn');
+            navLinks.classList.toggle('active');
+            burgerBtn.classList.toggle('active');
+        }
+
+        // Fermer le menu quand on clique sur un lien
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                const navLinks = document.getElementById('navLinks');
+                const burgerBtn = document.getElementById('burgerBtn');
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    burgerBtn.classList.remove('active');
+                }
+            });
+        });
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PACIFIC BUILDING - Économiste de la Construction</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ocean-deep: #004e7c;
+            --ocean-light: #0066a1;
+            --gold: #c9a961;
+            --concrete: #3a3f47;
+            --stone: #5a6169;
+            --white: #ffffff;
+            --beige: #f8f6f3;
+            --beige-alt: #f0ede8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            color: var(--concrete);
+            background: var(--beige);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(250, 250, 250, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(58, 63, 71, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(26, 29, 35, 0.98);
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-svg {
+            height: 45px;
+            width: auto;
+        }
+
+        nav.scrolled .logo-svg path,
+        nav.scrolled .logo-svg rect {
+            stroke: var(--white) !important;
+        }
+
+        nav.scrolled .logo-svg text {
+            fill: var(--white) !important;
+        }
+
+        nav.scrolled .logo-svg line {
+            stroke: var(--gold) !important;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--stone);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        nav.scrolled .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        nav.scrolled .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Menu burger - CACHÉ par défaut */
+        .burger-menu {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .burger-menu span {
+            width: 25px;
+            height: 3px;
+            background: var(--ocean-deep);
+            transition: all 0.3s ease;
+            border-radius: 3px;
+        }
+
+        nav.scrolled .burger-menu span {
+            background: var(--white);
+        }
+
+        .burger-menu.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .burger-menu.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger-menu.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(0, 78, 124, 0.85) 0%, rgba(26, 29, 35, 0.85) 100%), 
+                        url('https://i.imgur.com/XOq53Z3.jpeg') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 2rem;
+        }
+
+        .hero-content h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        .cta-primary {
+            padding: 1.2rem 3rem;
+            background: var(--gold);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .cta-primary:hover {
+            background: var(--ocean-deep);
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 3rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--ocean-deep);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: var(--concrete);
+            margin: 1rem 0;
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: var(--stone);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Services Timeline */
+        .services-timeline {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .step-item {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .step-item:hover {
+            box-shadow: 0 10px 40px rgba(0, 78, 124, 0.15);
+        }
+
+        .step-header {
+            padding: 2.5rem 3rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, rgba(250, 250, 250, 0.5) 0%, rgba(255, 255, 255, 1) 100%);
+        }
+
+        .step-header:hover {
+            background: linear-gradient(135deg, rgba(240, 245, 250, 1) 0%, rgba(255, 255, 255, 1) 100%);
+        }
+
+        .step-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--ocean-deep);
+            margin-bottom: 0.5rem;
+        }
+
+        .step-subtitle {
+            color: var(--stone);
+            font-size: 1.1rem;
+        }
+
+        .step-toggle {
+            width: 50px;
+            height: 50px;
+            background: var(--ocean-deep);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .step-item.active .step-toggle {
+            background: var(--gold);
+            transform: rotate(45deg);
+        }
+
+        .step-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s ease;
+        }
+
+        .step-item.active .step-content {
+            max-height: 2000px;
+        }
+
+        .step-content-inner {
+            padding: 0 3rem 3rem 3rem;
+        }
+
+        .step-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .detail-section h4 {
+            color: var(--ocean-deep);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .detail-section ul {
+            list-style: none;
+        }
+
+        .detail-section li {
+            padding: 0.7rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--stone);
+        }
+
+        .detail-section li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        .benefits {
+            background: linear-gradient(135deg, var(--beige) 0%, var(--beige-alt) 100%);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .benefits h4 {
+            color: var(--ocean-deep);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .benefits-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .benefit-item {
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            color: var(--stone);
+            font-size: 0.95rem;
+            border-left: 3px solid var(--gold);
+        }
+
+        .btn-learn-more {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 1rem 2.5rem;
+            background: var(--ocean-deep);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-learn-more:hover {
+            background: var(--gold);
+            transform: translateX(5px);
+        }
+
+        /* Contact */
+        .contact {
+            background: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--beige);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 78, 124, 0.1);
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-card h3 {
+            color: var(--ocean-deep);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card a {
+            color: var(--stone);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            color: var(--ocean-deep);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--concrete);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            /* Navigation mobile */
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: rgba(255, 255, 255, 0.98);
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+                gap: 0;
+                border-top: 1px solid rgba(0, 78, 124, 0.1);
+            }
+
+            nav.scrolled .nav-links {
+                background: rgba(26, 29, 35, 0.98);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+                border-bottom: 1px solid rgba(0, 78, 124, 0.1);
+            }
+
+            nav.scrolled .nav-links li {
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .nav-links li:last-child {
+                border-bottom: none;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 1rem;
+                font-size: 1.1rem;
+            }
+
+            .burger-menu {
+                display: flex;
+            }
+
+            .nav-content {
+                padding: 1rem 1.5rem;
+            }
+
+            .logo-svg {
+                height: 35px;
+            }
+
+            /* Hero */
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            /* Sections */
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .step-header {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem 1.5rem;
+                gap: 1rem;
+            }
+
+            .step-toggle {
+                align-self: flex-end;
+            }
+
+            .step-content-inner {
+                padding: 0 1.5rem 2rem 1.5rem;
+            }
+
+            .step-details, .benefits-list {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-content">
+            <a href="index.html" class="logo-container">
+                <svg class="logo-svg" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+                    <g>
+                        <path d="M 50 80 L 80 60 L 110 80 L 110 120 L 50 120 Z" fill="none" stroke="#004e7c" stroke-width="2.5"/>
+                        <rect x="65" y="90" width="10" height="30" fill="#004e7c"/>
+                        <rect x="85" y="90" width="10" height="30" fill="#004e7c"/>
+                        <text x="140" y="90" font-family="serif" font-size="36" font-weight="300" letter-spacing="8" fill="#004e7c">PACIFIC</text>
+                        <line x1="140" y1="100" x2="450" y2="100" stroke="#c9a961" stroke-width="1"/>
+                        <text x="140" y="130" font-family="serif" font-size="28" font-weight="300" letter-spacing="12" fill="#5a6169">BUILDING</text>
+                    </g>
+                </svg>
+            </a>
+            
+            <button class="burger-menu" id="burgerBtn" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="etudes-projet.html">Études de Projet</a></li>
+                <li><a href="plans-permis.html">Plans & Permis</a></li>
+                <li><a href="entreprises-analyse.html">Entreprises & Analyse</a></li>
+                <li><a href="suivi-chantier.html">Suivi de Chantier</a></li>
+                <li><a href="rendez-vous.html">Rendez-vous</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">PACIFIC BUILDING</p>
+            <p class="hero-subtitle">SYSTÈMES & SOLUTIONS</p>
+            <h1>La solution utile<br>à vos projets</h1>
+            <p class="hero-description">
+                De l'étude à la réalisation, nous accompagnons vos projets de construction avec précision et expertise. Plus de 15 ans d'expérience en Nouvelle-Calédonie et à l'international.
+            </p>
+            <a href="#services" class="cta-primary">DÉCOUVRIR NOS SERVICES</a>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">NOTRE PROCESSUS</p>
+                <h2 class="section-title">De l'idée à la réalisation</h2>
+                <p class="section-description">
+                    Un accompagnement complet à chaque étape de votre projet de construction ou rénovation.
+                </p>
+            </div>
+
+            <div class="services-timeline">
+                <!-- ÉTAPE 1 -->
+                <div class="step-item">
+                    <div class="step-header" onclick="toggleStep(this)">
+                        <div>
+                            <h3 class="step-title">Études de Projet</h3>
+                            <p class="step-subtitle">Analyse complète de votre projet et établissement du dossier technique</p>
+                        </div>
+                        <div class="step-toggle">+</div>
+                    </div>
+
+                    <div class="step-content">
+                        <div class="step-content-inner">
+                            <div class="step-details">
+                                <div class="detail-section">
+                                    <h4>📋 Études complètes</h4>
+                                    <ul>
+                                        <li>Analyse de faisabilité technique et financière</li>
+                                        <li>DPGF (Devis sur Prix et Forfait Globaux)</li>
+                                        <li>CCTP (Cahier des Clauses Techniques Particulières)</li>
+                                        <li>Rapport de métrage détaillé</li>
+                                    </ul>
+                                </div>
+
+                                <div class="detail-section">
+                                    <h4>💰 Budget maîtrisé</h4>
+                                    <ul>
+                                        <li>Chiffrage précis et détaillé</li>
+                                        <li>Coûts transparents par poste</li>
+                                        <li>Optimisation budgétaire</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="benefits">
+                                <h4>🎯 Vos avantages</h4>
+                                <div class="benefits-list">
+                                    <div class="benefit-item">Vision claire de votre projet</div>
+                                    <div class="benefit-item">Budget fiable et détaillé</div>
+                                    <div class="benefit-item">Dossier clé en main</div>
+                                    <div class="benefit-item">Gain de temps précieux</div>
+                                </div>
+                            </div>
+                            <a href="etudes-projet.html" class="btn-learn-more">EN SAVOIR PLUS →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ÉTAPE 2 -->
+                <div class="step-item">
+                    <div class="step-header" onclick="toggleStep(this)">
+                        <div>
+                            <h3 class="step-title">Plans & Permis de Construire</h3>
+                            <p class="step-subtitle">Production de plans professionnels et dossiers réglementaires</p>
+                        </div>
+                        <div class="step-toggle">+</div>
+                    </div>
+
+                    <div class="step-content">
+                        <div class="step-content-inner">
+                            <div class="step-details">
+                                <div class="detail-section">
+                                    <h4>📐 Plans seuls</h4>
+                                    <ul>
+                                        <li>Plans loi Carrez (surface habitable)</li>
+                                        <li>Plans de distribution (agencement)</li>
+                                        <li>Plans techniques détaillés</li>
+                                        <li>Pour particuliers et professionnels</li>
+                                    </ul>
+                                </div>
+
+                                <div class="detail-section">
+                                    <h4>🏗️ Permis de construire</h4>
+                                    <ul>
+                                        <li>Constructions neuves (jusqu'à 199 m²)</li>
+                                        <li>Extensions nécessitant un permis</li>
+                                        <li>Plans réglementaires complets</li>
+                                        <li>Accompagnement jusqu'au dépôt</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="benefits">
+                                <h4>🎯 Vos avantages</h4>
+                                <div class="benefits-list">
+                                    <div class="benefit-item">Dossiers conformes aux normes</div>
+                                    <div class="benefit-item">Plans professionnels CAD</div>
+                                    <div class="benefit-item">Accompagnement administratif</div>
+                                    <div class="benefit-item">Expertise réglementaire locale</div>
+                                </div>
+                            </div>
+                            <a href="plans-permis.html" class="btn-learn-more">EN SAVOIR PLUS →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ÉTAPE 3 -->
+                <div class="step-item">
+                    <div class="step-header" onclick="toggleStep(this)">
+                        <div>
+                            <h3 class="step-title">Recherche d'Entreprises & Analyse Financière</h3>
+                            <p class="step-subtitle">Mise en relation et comparaison objective des offres</p>
+                        </div>
+                        <div class="step-toggle">+</div>
+                    </div>
+
+                    <div class="step-content">
+                        <div class="step-content-inner">
+                            <div class="step-details">
+                                <div class="detail-section">
+                                    <h4>🔍 Recherche d'entreprises</h4>
+                                    <ul>
+                                        <li>Mise en relation avec notre réseau</li>
+                                        <li>Consultation de plusieurs prestataires</li>
+                                        <li>Entreprises vérifiées et professionnelles</li>
+                                        <li>Totale transparence</li>
+                                    </ul>
+                                </div>
+
+                                <div class="detail-section">
+                                    <h4>💰 Analyse financière</h4>
+                                    <ul>
+                                        <li>Comparaison objective des devis</li>
+                                        <li>Analyse des écarts et vigilance</li>
+                                        <li>Conseil sans parti pris</li>
+                                        <li>Vous gardez le contrôle</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="benefits">
+                                <h4>🎯 Vos avantages</h4>
+                                <div class="benefits-list">
+                                    <div class="benefit-item">Accès à un réseau vérifié</div>
+                                    <div class="benefit-item">Gain de temps</div>
+                                    <div class="benefit-item">Comparaison facilitée</div>
+                                    <div class="benefit-item">Transparence totale</div>
+                                </div>
+                            </div>
+                            <a href="entreprises-analyse.html" class="btn-learn-more">EN SAVOIR PLUS →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ÉTAPE 4 -->
+                <div class="step-item">
+                    <div class="step-header" onclick="toggleStep(this)">
+                        <div>
+                            <h3 class="step-title">Suivi de Chantier / Pilotage d'Opération</h3>
+                            <p class="step-subtitle">Supervision complète de l'exécution des travaux</p>
+                        </div>
+                        <div class="step-toggle">+</div>
+                    </div>
+
+                    <div class="step-content">
+                        <div class="step-content-inner">
+                            <div class="step-details">
+                                <div class="detail-section">
+                                    <h4>👷 Suivi sur site</h4>
+                                    <ul>
+                                        <li>Visites de chantier régulières</li>
+                                        <li>Contrôle de conformité</li>
+                                        <li>Vérification de la qualité</li>
+                                        <li>Photos et compte-rendus</li>
+                                    </ul>
+                                </div>
+
+                                <div class="detail-section">
+                                    <h4>📊 Pilotage du projet</h4>
+                                    <ul>
+                                        <li>Suivi des plannings</li>
+                                        <li>Gestion des imprévus</li>
+                                        <li>Communication avec entreprises</li>
+                                        <li>Respect du budget</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="benefits">
+                                <h4>🎯 Vos avantages</h4>
+                                <div class="benefits-list">
+                                    <div class="benefit-item">Tranquillité d'esprit</div>
+                                    <div class="benefit-item">Expertise terrain</div>
+                                    <div class="benefit-item">Respect des délais</div>
+                                    <div class="benefit-item">Qualité garantie</div>
+                                </div>
+                            </div>
+                            <a href="suivi-chantier.html" class="btn-learn-more">EN SAVOIR PLUS →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Fiscale -->
+    <section style="padding: 5rem 0; background: linear-gradient(135deg, #f0ede8 0%, #e8e3dc 100%);">
+        <div class="container">
+            <div style="max-width: 1000px; margin: 0 auto; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.08); display: flex; flex-wrap: wrap;">
+                <div style="flex: 1 1 400px; padding: 3rem;">
+                    <p style="font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 1rem;">BON À SAVOIR</p>
+                    <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300; color: var(--black); margin-bottom: 1rem; line-height: 1.2;">Vos travaux sont<br>déductibles des impôts</h2>
+                    <p style="color: var(--stone); line-height: 1.8; margin-bottom: 1.5rem;">
+                        En Nouvelle-Calédonie, la plupart des travaux immobiliers réalisés par un professionnel 
+                        sont déductibles de votre revenu annuel, dans la limite de <strong style="color: var(--ocean-deep);">
+                        15 000 000 F CFP sur 3 ans</strong>.
+                    </p>
+                    <p style="color: var(--stone); line-height: 1.8; margin-bottom: 2rem;">
+                        Rénovation, extension, ravalement, isolation, énergie solaire… 
+                        Découvrez tous les travaux éligibles et optimisez votre projet.
+                    </p>
+                    <a href="travaux-deductibles.html" style="display: inline-block; padding: 1rem 2.5rem; background: var(--ocean-deep); color: white; text-decoration: none; border-radius: 5px; font-weight: 600; letter-spacing: 0.5px; transition: all 0.3s; font-size: 0.9rem;">CONSULTER LE GUIDE →</a>
+                </div>
+                <div style="flex: 1 1 300px; background: linear-gradient(135deg, var(--ocean-deep) 0%, var(--black) 100%); padding: 3rem; display: flex; flex-direction: column; justify-content: center; gap: 2rem;">
+                    <div style="text-align: center;">
+                        <div style="font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 600; color: var(--gold); line-height: 1;">15 M</div>
+                        <p style="color: rgba(255,255,255,0.7); font-size: 0.85rem; margin-top: 0.4rem;">F CFP de plafond</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 600; color: var(--gold); line-height: 1;">3 ans</div>
+                        <p style="color: rgba(255,255,255,0.7); font-size: 0.85rem; margin-top: 0.4rem;">Pour répartir vos déductions</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 600; color: var(--gold); line-height: 1;">2026</div>
+                        <p style="color: rgba(255,255,255,0.7); font-size: 0.85rem; margin-top: 0.4rem;">Déductions toujours en vigueur</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">Contact</p>
+                <h2 class="section-title">Restons en contact</h2>
+                <p class="section-description">
+                    Pour toute question ou demande d'information, n'hésitez pas à nous contacter.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Téléphone</h3>
+                    <a href="tel:+687905704">90 57 04</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3>Email</h3>
+                    <a href="mailto:pb2s.nc@gmail.com">pb2s.nc@gmail.com</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Zone d'intervention</h3>
+                    <p style="color: var(--stone); margin-top: 0.5rem;">Nouméa à Bourail<br>Nouvelle-Calédonie</p>
+                </div>
+
+                <div class="contact-card" style="grid-column: 1 / -1; background: linear-gradient(135deg, rgba(0, 78, 124, 0.06) 0%, rgba(201, 169, 97, 0.06) 100%); border: 2px solid var(--ocean-deep);">
+                    <div class="contact-icon">📅</div>
+                    <h3>Prendre rendez-vous</h3>
+                    <p style="color: var(--stone); margin: 0.5rem 0 1.2rem;">Réservez un créneau en ligne directement dans notre agenda</p>
+                    <a href="rendez-vous.html" style="display: inline-block; padding: 0.9rem 2.5rem; background: var(--ocean-deep); color: white; text-decoration: none; border-radius: 5px; font-weight: 600; letter-spacing: 0.5px; transition: all 0.3s; font-size: 0.9rem;">RÉSERVER UN CRÉNEAU</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 PACIFIC BUILDING SYSTÈMES & SOLUTIONS</p>
+        <p style="margin-top: 0.5rem;">Économiste de la Construction</p>
+    </footer>
+
+    <script>
+        // Navigation au scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Toggle menu burger
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const burgerBtn = document.getElementById('burgerBtn');
+            navLinks.classList.toggle('active');
+            burgerBtn.classList.toggle('active');
+        }
+
+        // Fermer le menu au clic sur un lien
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                const navLinks = document.getElementById('navLinks');
+                const burgerBtn = document.getElementById('burgerBtn');
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    burgerBtn.classList.remove('active');
+                }
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Toggle step - Accordéons services
+        function toggleStep(header) {
+            const stepItem = header.parentElement;
+            const wasActive = stepItem.classList.contains('active');
+            
+            // Fermer toutes les étapes
+            document.querySelectorAll('.step-item').forEach(item => {
+                item.classList.remove('active');
+                item.querySelector('.step-toggle').textContent = '+';
+            });
+            
+            // Si l'étape n'était pas active, l'ouvrir
+            if (!wasActive) {
+                stepItem.classList.add('active');
+                stepItem.querySelector('.step-toggle').textContent = '×';
+            }
+        }
+    </script>
+</body>
+</html>

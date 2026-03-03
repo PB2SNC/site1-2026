@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travaux Déductibles des Impôts - PACIFIC BUILDING</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles-pages.css">
+    <style>
+        /* Styles spécifiques à cette page */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(0, 78, 124, 0.08) 0%, rgba(201, 169, 97, 0.08) 100%);
+            border: 2px solid var(--ocean-deep);
+            border-radius: 12px;
+            padding: 2.5rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 2rem auto 0;
+        }
+
+        .highlight-box .amount {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            color: var(--ocean-deep);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .highlight-box .amount-detail {
+            font-size: 1.1rem;
+            color: var(--stone);
+            margin-top: 0.8rem;
+        }
+
+        .badge-new {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--black);
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            letter-spacing: 0.08em;
+            vertical-align: middle;
+            margin-left: 0.3rem;
+        }
+
+        .category-section {
+            padding: 4rem 0;
+        }
+
+        .category-section:nth-child(even) {
+            background: #f0ede8;
+        }
+
+        .category-section:nth-child(odd) {
+            background: #f8f6f3;
+        }
+
+        .category-label {
+            display: inline-block;
+            background: var(--ocean-deep);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-label.both {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .travaux-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .travaux-card {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border-top: 3px solid var(--ocean-deep);
+            transition: transform 0.3s;
+        }
+
+        .travaux-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .travaux-card.green {
+            border-top-color: #2e7d32;
+        }
+
+        .travaux-card.non-deductible {
+            border-top-color: #c0392b;
+            opacity: 0.85;
+        }
+
+        .travaux-card h3 {
+            font-size: 1.3rem;
+            color: var(--ocean-deep);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .travaux-card.green h3 {
+            color: #2e7d32;
+        }
+
+        .travaux-card.non-deductible h3 {
+            color: #c0392b;
+        }
+
+        .travaux-card p {
+            color: var(--stone);
+            line-height: 1.7;
+            margin-bottom: 0.6rem;
+            font-size: 0.95rem;
+        }
+
+        .travaux-card .exemples {
+            font-style: italic;
+            font-size: 0.88rem;
+            color: #7a7f85;
+            margin-top: 0.5rem;
+        }
+
+        .condition-box {
+            background: rgba(201, 169, 97, 0.1);
+            border-left: 3px solid var(--gold);
+            padding: 1.2rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 2rem auto 0;
+            max-width: 800px;
+        }
+
+        .condition-box h3 {
+            font-size: 1.2rem;
+            color: var(--black);
+            margin-bottom: 0.5rem;
+        }
+
+        .condition-box p {
+            font-size: 0.95rem;
+            color: var(--stone);
+            line-height: 1.7;
+        }
+
+        .documents-list {
+            max-width: 800px;
+            margin: 2rem auto 0;
+        }
+
+        .documents-list .doc-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .documents-list .doc-icon {
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        .documents-list .doc-text {
+            font-size: 0.95rem;
+            color: var(--stone);
+            line-height: 1.6;
+        }
+
+        .source-note {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--stone);
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0,0,0,0.08);
+        }
+
+        .source-note a {
+            color: var(--ocean-deep);
+        }
+
+        @media (max-width: 768px) {
+            .highlight-box {
+                padding: 1.5rem;
+            }
+
+            .highlight-box .amount {
+                font-size: 2rem;
+            }
+
+            .travaux-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .travaux-card {
+                padding: 1.3rem;
+            }
+
+            .condition-box {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-content">
+            <a href="index.html" class="logo-container">
+                <svg class="logo-svg" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+                    <g>
+                        <path d="M 50 80 L 80 60 L 110 80 L 110 120 L 50 120 Z" fill="none" stroke="#004e7c" stroke-width="2.5"/>
+                        <rect x="65" y="90" width="10" height="30" fill="#004e7c"/>
+                        <rect x="85" y="90" width="10" height="30" fill="#004e7c"/>
+                        <text x="140" y="90" font-family="serif" font-size="36" font-weight="300" letter-spacing="8" fill="#004e7c">PACIFIC</text>
+                        <line x1="140" y1="100" x2="450" y2="100" stroke="#c9a961" stroke-width="1"/>
+                        <text x="140" y="130" font-family="serif" font-size="28" font-weight="300" letter-spacing="12" fill="#5a6169">BUILDING</text>
+                    </g>
+                </svg>
+            </a>
+            
+            <button class="burger-menu" id="burgerBtn" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="etudes-projet.html">Études de Projet</a></li>
+                <li><a href="plans-permis.html">Plans & Permis</a></li>
+                <li><a href="entreprises-analyse.html">Entreprises & Analyse</a></li>
+                <li><a href="suivi-chantier.html">Suivi de Chantier</a></li>
+                <li><a href="rendez-vous.html">Rendez-vous</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="page-hero" style="background-image: linear-gradient(135deg, rgba(0, 78, 124, 0.9) 0%, rgba(26, 29, 35, 0.85) 100%), url('https://i.imgur.com/OehxhTR.jpeg');">
+        <div class="hero-content">
+            <p class="hero-label">INFORMATION CLIENT</p>
+            <h1>Travaux Déductibles<br>des Impôts</h1>
+            <p class="hero-description">
+                En Nouvelle-Calédonie, de nombreux travaux immobiliers sont déductibles de votre revenu annuel. 
+                Découvrez lesquels et optimisez votre projet.
+            </p>
+        </div>
+    </section>
+
+    <!-- Montant clé -->
+    <section class="intro-section">
+        <div class="container">
+            <h2>Ce qu'il faut retenir</h2>
+            <p class="intro-text">
+                Les travaux immobiliers réalisés par un professionnel sur votre habitation principale ou secondaire 
+                en Nouvelle-Calédonie peuvent être déduits de votre revenu imposable. Voici les grandes lignes.
+            </p>
+            <div class="highlight-box">
+                <div class="amount">15 000 000 F CFP</div>
+                <p class="amount-detail">
+                    Plafond global de déduction, à répartir sur <strong>3 ans</strong> (2025, 2026, 2027).<br>
+                    Nous sommes en <strong>2026</strong> : il est encore temps d'optimiser vos déductions.
+                </p>
+            </div>
+
+            <div class="condition-box">
+                <h3>📋 Documents obligatoires</h3>
+                <p>Les factures doivent mentionner : le n° RIDET de l'entrepreneur, l'adresse du chantier, 
+                l'identité et l'adresse du client, le détail précis et chiffré des travaux, ainsi que la date et le mode de paiement.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROPRIÉTAIRES — Tout âge -->
+    <section class="category-section">
+        <div class="container">
+            <span class="category-label">Propriétaires uniquement — Quel que soit l'âge de l'immeuble</span>
+            <h2>Travaux déductibles sans condition d'ancienneté</h2>
+            
+            <div class="travaux-grid">
+                <div class="travaux-card">
+                    <h3>🔧 Grosses réparations</h3>
+                    <p>Travaux d'importance excédant l'entretien courant : remise en état, réfection ou remplacement d'équipements essentiels au maintien de l'immeuble.</p>
+                    <p class="exemples">Ex. : réfection de toiture, consolidation de murs, remplacement d'ascenseur, réfection totale d'une installation sanitaire ou électrique…</p>
+                </div>
+
+                <div class="travaux-card">
+                    <h3>🏠 Ravalement</h3>
+                    <p>Remise en état des façades et murs extérieurs : grattage, brossage, lavage, réfection de crépis, enduits, peintures ou badigeons.</p>
+                </div>
+
+                <div class="travaux-card">
+                    <h3>✨ Amélioration</h3>
+                    <p>Travaux apportant un équipement ou un élément de confort nouveau, sans modifier la structure de l'immeuble.</p>
+                    <p class="exemples">Ex. : appareils sanitaires, climatisation, ventilation, antenne collective, isolation acoustique, mise aux normes électrique…</p>
+                </div>
+
+                <div class="travaux-card">
+                    <h3>🍳 Cuisines & Salles de bains</h3>
+                    <p>Fabrication et pose réalisées <strong>localement par un artisan</strong>. Les meubles doivent être incorporés à l'immeuble.</p>
+                </div>
+
+                <div class="travaux-card">
+                    <h3>🏡 Éléments extérieurs <span class="badge-new">NOUVEAU</span></h3>
+                    <p>Les travaux de grosses réparations, ravalement et amélioration portant sur des <strong>éléments extérieurs</strong> au local d'habitation sont désormais déductibles.</p>
+                    <p class="exemples">Ex. : rénovation de decks, bungalows, farés, abris extérieurs, piscines, éléments décoratifs intégrés (frises, miroirs, corniches)…</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROPRIÉTAIRES — Immeuble +2 ans -->
+    <section class="category-section">
+        <div class="container">
+            <span class="category-label">Propriétaires uniquement — Immeuble de plus de 2 ans</span>
+            <h2>Travaux supplémentaires pour les immeubles anciens</h2>
+            
+            <div class="travaux-grid">
+                <div class="travaux-card">
+                    <h3>🧱 Constructions</h3>
+                    <p>Construction de garages, carports, clôtures (dans la limite de 10 ares), murs de soutènement, bétonnage ou asphaltage des voies d'accès.</p>
+                </div>
+
+                <div class="travaux-card">
+                    <h3>📐 Agrandissements</h3>
+                    <p>Travaux qui accroissent le volume ou la surface habitable des locaux existants.</p>
+                    <p class="exemples">Ex. : création d'un étage supplémentaire, d'une mezzanine…</p>
+                </div>
+
+                <div class="travaux-card">
+                    <h3>🎨 Revêtements de surfaces</h3>
+                    <p>Dépose et/ou pose de revêtements de sol et de murs.</p>
+                    <p class="exemples">Ex. : carrelage, moquette, parquet, faïence, peinture, papier peint…</p>
+                </div>
+
+                <div class="travaux-card">
+                    <h3>🔩 Entretien</h3>
+                    <p>Travaux de maintien en bon état sans modifier l'agencement ou l'équipement initial.</p>
+                    <p class="exemples">Ex. : remplacement de portes, fenêtres, volets, éléments sanitaires, réfection partielle électrique ou gaz…</p>
+                </div>
+
+                <div class="travaux-card">
+                    <h3>🏊 Extérieurs & Piscines <span class="badge-new">NOUVEAU</span></h3>
+                    <p>Pour les immeubles de plus de 2 ans : construction ou extension de decks, piscines, abris extérieurs (faré, pergola…), ainsi que rénovation et entretien des bâtis extérieurs.</p>
+                    <p class="exemples">Ex. : bungalows, carports, clôtures, murs de soutènement, revêtements de voies d'accès…</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROPRIÉTAIRES ET LOCATAIRES -->
+    <section class="category-section">
+        <div class="container">
+            <span class="category-label both">Propriétaires et locataires</span>
+            <h2>Travaux accessibles à tous les occupants</h2>
+            
+            <div class="travaux-grid">
+                <div class="travaux-card">
+                    <h3>♿ Adaptation au handicap</h3>
+                    <p>Travaux visant à adapter le logement à une situation de handicap ou de dépendance de l'occupant (taux de handicap ≥ 50 % ou GIR 1 à 4 pour les locataires).</p>
+                    <p class="exemples">Ex. : élargissement de portes, abaissement de meubles, aménagement salle de bains/cuisine, automatisation d'ouvertures…</p>
+                </div>
+
+                <div class="travaux-card">
+                    <h3>🔒 Protection du logement</h3>
+                    <p>Équipements visant à protéger le logement des intrusions ou à renforcer la sécurité des personnes.</p>
+                    <p class="exemples">Ex. : interphone, digicode, visiophone, porte blindée, alarme, volets, persiennes…</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ÉQUIPEMENTS VERTS -->
+    <section class="category-section">
+        <div class="container">
+            <span class="category-label both">Propriétaires et locataires</span>
+            <h2>🌿 Travaux et équipements « verts »</h2>
+            <p class="intro-text">
+                Les travaux améliorant les performances énergétiques de votre logement et les équipements à haute efficacité 
+                énergétique sont également déductibles.
+            </p>
+            
+            <div class="travaux-grid">
+                <div class="travaux-card green">
+                    <h3>☀️ Énergie solaire</h3>
+                    <p>Chauffe-eau solaire, panneaux photovoltaïques (dans la limite de 9,9 kWc) et batteries de stockage associées.</p>
+                </div>
+
+                <div class="travaux-card green">
+                    <h3>🏗️ Isolation thermique</h3>
+                    <p>Isolation des murs (résistance ≥ 0,5 m².K/W), toitures et combles (résistance ≥ 1,5 m².K/W), sur-toitures ventilées, bardages ventilés.</p>
+                </div>
+
+                <div class="travaux-card green">
+                    <h3>🪟 Protections solaires</h3>
+                    <p>Pare-soleil horizontaux, brise-soleil verticaux, volets projetables, stores à lames opaques, lames orientables.</p>
+                </div>
+
+                <div class="travaux-card green">
+                    <h3>💧 Eau & Assainissement</h3>
+                    <p>Récupération et traitement des eaux pluviales, raccordement aux réseaux d'eaux usées, calorifugeage des installations d'eau chaude.</p>
+                </div>
+
+                <div class="travaux-card green">
+                    <h3>🌀 Ventilation & Confort</h3>
+                    <p>Installation de ventilateurs de plafond conformes aux normes RCNC, diagnostics et audits de performance énergétique.</p>
+                </div>
+
+                <div class="travaux-card green">
+                    <h3>🛡️ Santé & Sécurité</h3>
+                    <p>Travaux de lutte contre le plomb et l'amiante, isolation acoustique.</p>
+                </div>
+
+                <div class="travaux-card green">
+                    <h3>🏷️ Électroménager label A</h3>
+                    <p>Achat de biens d'équipement ménagers avec le nouveau label énergétique A (1 appareil du même type tous les 5 ans maximum).</p>
+                    <p class="exemples">Éligibles : réfrigérateur, congélateur, machine à laver, lave-vaisselle.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRAVAUX NON DÉDUCTIBLES -->
+    <section class="category-section">
+        <div class="container">
+            <h2>🚫 Travaux non déductibles</h2>
+            <p class="intro-text">Attention, certains travaux ne sont <strong>pas</strong> éligibles à la déduction fiscale.</p>
+            
+            <div class="travaux-grid">
+                <div class="travaux-card non-deductible">
+                    <h3>❌ Entretien courant</h3>
+                    <p>Les menues réparations et opérations d'entretien courant ne sont pas déductibles.</p>
+                    <p class="exemples">Ex. : remplacement de vitres, de faïence, de lames de parquet, raccords de peinture, vidange de fosse septique, entretien de piscine…</p>
+                </div>
+
+                <div class="travaux-card non-deductible">
+                    <h3>❌ Décoration & Mobilier</h3>
+                    <p>Les dépenses de décoration et d'achat de mobilier non incorporé ne sont pas déductibles.</p>
+                    <p class="exemples">Ex. : tableaux, toiles suspendues, meubles meublants…</p>
+                </div>
+
+                <div class="travaux-card non-deductible">
+                    <h3>❌ Matériaux seuls</h3>
+                    <p>Les achats de matériaux seuls (sans prestation de pose par un professionnel) ne sont pas déductibles.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comment en profiter -->
+    <section class="intro-section">
+        <div class="container">
+            <h2>Comment en profiter avec Pacific Building ?</h2>
+            <p class="intro-text">
+                En tant qu'économiste de la construction, nous vous accompagnons pour <strong>identifier les travaux déductibles</strong> 
+                dans votre projet, obtenir des <strong>devis conformes aux exigences fiscales</strong> et maximiser 
+                vos déductions. Nos DPGF détaillent chaque poste de travaux, ce qui facilite votre déclaration.
+            </p>
+            <div class="examples-grid" style="margin-top: 2rem;">
+                <div class="example-card">
+                    <h3>📊 Étude personnalisée</h3>
+                    <p>Nous identifions dans votre projet tous les postes éligibles à la déduction fiscale et vous conseillons sur le phasage optimal des travaux.</p>
+                </div>
+                <div class="example-card">
+                    <h3>📄 Factures conformes</h3>
+                    <p>Grâce à notre DPGF détaillé, les entreprises produisent des factures avec le détail requis par l'administration fiscale.</p>
+                </div>
+                <div class="example-card">
+                    <h3>💰 Optimisation sur 3 ans</h3>
+                    <p>Nous vous aidons à planifier vos travaux sur les 3 années de déduction pour optimiser l'avantage fiscal.</p>
+                </div>
+            </div>
+
+            <p class="source-note">
+                Synthèse réalisée à partir du dépliant officiel de la <strong>Direction des Services Fiscaux de Nouvelle-Calédonie</strong> — Impôt sur le revenu, année 2025 (mesures applicables jusqu'en 2027).<br>
+                Ce document ne se substitue pas à la documentation officielle. Pour plus d'informations : <a href="https://dsf.gouv.nc" target="_blank">dsf.gouv.nc</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Optimisez la fiscalité de vos travaux</h2>
+            <p>Contactez-nous pour une étude personnalisée de votre projet et maximisez vos déductions.</p>
+            <div class="cta-buttons">
+                <a href="rendez-vous.html" class="btn-primary">PRENDRE RENDEZ-VOUS</a>
+                <a href="index.html#contact" class="btn-secondary">NOUS CONTACTER</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 PACIFIC BUILDING</p>
+        <p style="margin-top: 0.5rem;">Économiste de la Construction</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const burgerBtn = document.getElementById('burgerBtn');
+            navLinks.classList.toggle('active');
+            burgerBtn.classList.toggle('active');
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                const navLinks = document.getElementById('navLinks');
+                const burgerBtn = document.getElementById('burgerBtn');
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    burgerBtn.classList.remove('active');
+                }
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Études de Projet - PACIFIC BUILDING</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles-pages.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-content">
+            <a href="index.html" class="logo-container">
+                <svg class="logo-svg" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+                    <g>
+                        <path d="M 50 80 L 80 60 L 110 80 L 110 120 L 50 120 Z" fill="none" stroke="#004e7c" stroke-width="2.5"/>
+                        <rect x="65" y="90" width="10" height="30" fill="#004e7c"/>
+                        <rect x="85" y="90" width="10" height="30" fill="#004e7c"/>
+                        <text x="140" y="90" font-family="serif" font-size="36" font-weight="300" letter-spacing="8" fill="#004e7c">PACIFIC</text>
+                        <line x1="140" y1="100" x2="450" y2="100" stroke="#c9a961" stroke-width="1"/>
+                        <text x="140" y="130" font-family="serif" font-size="28" font-weight="300" letter-spacing="12" fill="#5a6169">BUILDING</text>
+                    </g>
+                </svg>
+            </a>
+            
+            <!-- Menu burger mobile -->
+            <button class="burger-menu" id="burgerBtn" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="etudes-projet.html" class="active">Études de Projet</a></li>
+                <li><a href="plans-permis.html">Plans & Permis</a></li>
+                <li><a href="entreprises-analyse.html">Entreprises & Analyse</a></li>
+                <li><a href="suivi-chantier.html">Suivi de Chantier</a></li>
+                <li><a href="rendez-vous.html">Rendez-vous</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="page-hero etudes">
+        <div class="hero-content">
+            <p class="hero-label">ÉTAPE 1</p>
+            <h1>Études de Projet</h1>
+            <p class="hero-description">
+                Une analyse complète de votre projet pour démarrer vos travaux sur des bases solides et précises.
+            </p>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="intro-section">
+        <div class="container">
+            <h2>Pourquoi une étude de projet ?</h2>
+            <p class="intro-text">
+                L'étude de projet est la fondation de tout chantier réussi. Elle permet de définir précisément 
+                les travaux à réaliser, d'anticiper les difficultés et de fournir aux entreprises un cahier des 
+                charges clair pour obtenir des devis comparables et précis.
+            </p>
+            <p class="intro-text">
+                Sans cette étape, vous risquez des oublis, des imprévus coûteux et des devis incomparables 
+                entre les différentes entreprises consultées.
+            </p>
+        </div>
+    </section>
+
+    <!-- Process détaillé -->
+    <section class="process-section">
+        <div class="container">
+            <h2>Notre méthode en détail</h2>
+            
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-icon">🏠</div>
+                    <h3>1. Visite de site</h3>
+                    <p>Déplacement sur votre terrain ou bâtiment existant. Analyse de l'environnement, des contraintes techniques, et discussion approfondie de vos besoins et attentes.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-icon">📏</div>
+                    <h3>2. Relevés métrés</h3>
+                    <p>Prise de mesures précises selon les normes professionnelles. Identification de tous les éléments à prendre en compte (structures, réseaux, finitions...).</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-icon">📸</div>
+                    <h3>3. Rapport illustré</h3>
+                    <p>Rédaction d'un compte-rendu détaillé avec photos explicatives de chaque point technique. Document clair et compréhensible pour tous.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-icon">📊</div>
+                    <h3>4. DPGF (CCTP)</h3>
+                    <p>Élaboration de la Décomposition du Prix Global et Forfaitaire - une trame de devis complète avec tous les postes de travaux. Les entreprises n'ont plus qu'à indiquer leurs prix.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-icon">📐</div>
+                    <h3>5. Plans 2D</h3>
+                    <p>Création de plans de distribution professionnels. Pour les rénovations : plan de l'existant ET plan du projet futur.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-icon">📦</div>
+                    <h3>6. Livraison du dossier</h3>
+                    <p>Vous recevez un dossier complet et professionnel, prêt à être transmis aux entreprises pour consultation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exemples -->
+    <section class="examples-section">
+        <div class="container">
+            <h2>Exemples de projets</h2>
+            <div class="examples-grid">
+                <div class="example-card">
+                    <h3>🏡 Rénovation complète - Nouméa</h3>
+                    <p><strong>Projet :</strong> Rénovation d'une maison de 120 m² avec redistribution des espaces.</p>
+                    <p><strong>Prestations :</strong> Visite, métrés, DPGF complet, plans existant + projet.</p>
+                    <p><strong>Résultat :</strong> 5 entreprises consultées, devis comparables, travaux lancés en toute sérénité.</p>
+                </div>
+
+                <div class="example-card">
+                    <h3>🏗️ Extension - Mont-Dore</h3>
+                    <p><strong>Projet :</strong> Extension de 40 m² d'une villa existante.</p>
+                    <p><strong>Prestations :</strong> Étude de faisabilité, relevés, DPGF, plans 2D de l'extension.</p>
+                    <p><strong>Résultat :</strong> Budget maîtrisé dès le départ, pas de surprise en cours de chantier.</p>
+                </div>
+
+                <div class="example-card">
+                    <h3>🏘️ Construction neuve - Bourail</h3>
+                    <p><strong>Projet :</strong> Construction d'une villa de 150 m² sur terrain vierge.</p>
+                    <p><strong>Prestations :</strong> Analyse du terrain, liste complète des travaux, DPGF détaillé.</p>
+                    <p><strong>Résultat :</strong> Devis précis des entreprises, choix éclairé du client.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="container">
+            <h2>Questions fréquentes</h2>
+            
+            <div class="faq-item">
+                <h3>Combien de temps prend une étude de projet ?</h3>
+                <p>Tout dépend de la taille du projet. Pour un projet complexe, il faut compter environ <strong>une semaine</strong>. Pour les petits projets, le délai est généralement de <strong>2 à 3 jours</strong>.</p>
+                <p>La visite sur site dure en moyenne <strong>1 à 2 heures</strong>, selon la complexité. Ensuite, il faut prévoir le temps nécessaire à <strong>l'élaboration du dossier complet</strong>.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Qu'est-ce qu'un DPGF exactement ?</h3>
+                <p>Le DPGF (Décomposition du Prix Global et Forfaitaire) est un document qui liste tous les travaux à réaliser, poste par poste, avec les quantités précises. C'est une trame de devis que les entreprises complètent avec leurs prix. Cela garantit que tous les devis reçus portent sur exactement les mêmes travaux.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Les entreprises acceptent-elles ce format ?</h3>
+                <p><strong>Absolument !</strong> Les entreprises apprécient généralement de recevoir un <strong>DPGF</strong>, car cela leur fait gagner du temps (pas besoin de se déplacer pour effectuer un métré) et permet d'éviter les oublis.</p>
+                <p>Cependant, il est tout de même <strong>recommandé</strong> que les entreprises réalisent une <strong>visite préalable</strong> avant la signature du contrat, afin de s'assurer que tous les éléments sont bien compris et correctement intégrés dans leur devis.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Dois-je obligatoirement passer par toutes les étapes ?</h3>
+                <p>Chaque prestation est modulable selon vos besoins. Vous pouvez commander uniquement une étude sans les plans, ou uniquement les métrés, etc. Nous adaptons notre intervention à votre situation.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Que se passe-t-il après la livraison du dossier ?</h3>
+                <p>Vous êtes totalement libre de consulter les entreprises de votre choix avec ce dossier. Si vous le souhaitez, nous pouvons également vous accompagner pour la recherche d'entreprises et l'analyse des devis (Étape 3).</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Quel est le tarif pour cette prestation ?</h3>
+                <p>Le tarif est adapté à la taille du projet. À titre indicatif, nous proposons plusieurs forfaits avec des tarifs fixes :</p>
+                <p><strong>Rénovation d'une pièce</strong> (salle de bain, cuisine, etc.) : <strong>30 000 F CFP</strong> tout inclus<br>
+                <em>(visite sur site, relevé et métré, rapport illustré, DPGF, plans 2D).</em><br>
+                Vous recevez un dossier complet que vous pouvez ensuite transmettre aux entreprises de votre choix pour établir leurs devis.</p>
+                <p><strong>Rénovation complète d'une villa</strong> : à partir de <strong>1 000 F CFP / m²</strong><br>
+                <em>(soit environ 50 000 F CFP pour une villa de 50 m²).</em><br>
+                Ce tarif peut être ajusté selon la complexité du projet.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Prêt à démarrer votre projet ?</h2>
+            <p>Contactez-nous pour discuter de votre projet et obtenir un devis personnalisé.</p>
+            <div class="cta-buttons">
+                <a href="index.html#contact" class="btn-primary">NOUS CONTACTER</a>
+                <a href="rendez-vous.html" class="btn-primary" style="background: white; color: var(--ocean-deep);">PRENDRE RENDEZ-VOUS</a>
+            
+                <a href="plans-permis.html" class="btn-secondary">ÉTAPE SUIVANTE : PLANS & PERMIS →</a>
+            
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 PACIFIC BUILDING</p>
+        <p style="margin-top: 0.5rem;">Économiste de la Construction</p>
+    </footer>
+
+    <script>
+        // Toggle menu burger
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const burgerBtn = document.getElementById('burgerBtn');
+            navLinks.classList.toggle('active');
+            burgerBtn.classList.toggle('active');
+        }
+
+        // Fermer le menu quand on clique sur un lien
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                const navLinks = document.getElementById('navLinks');
+                const burgerBtn = document.getElementById('burgerBtn');
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    burgerBtn.classList.remove('active');
+                }
+            });
+        });
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prise de Rendez-vous - PACIFIC BUILDING</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles-pages.css">
+    <style>
+        /* ═══════════════════════════════════════════════
+           BOOKING PAGE SPECIFIC STYLES
+           ═══════════════════════════════════════════════ */
+
+        .booking-container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* ── Stepper ── */
+        .booking-stepper {
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .stepper-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stepper-step::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: -50%;
+            width: 100%;
+            height: 2px;
+            background: var(--sand);
+            z-index: -1;
+        }
+
+        .stepper-step:first-child::before {
+            display: none;
+        }
+
+        .stepper-step.active::before,
+        .stepper-step.done::before {
+            background: var(--ocean-deep);
+        }
+
+        .stepper-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--sand);
+            color: var(--stone);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.4s ease;
+            margin-bottom: 0.5rem;
+        }
+
+        .stepper-step.active .stepper-number {
+            background: var(--ocean-deep);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 78, 124, 0.35);
+        }
+
+        .stepper-step.done .stepper-number {
+            background: var(--gold);
+            color: white;
+        }
+
+        .stepper-label {
+            font-size: 0.8rem;
+            color: var(--stone);
+            text-align: center;
+            letter-spacing: 0.02em;
+        }
+
+        .stepper-step.active .stepper-label {
+            color: var(--ocean-deep);
+            font-weight: 600;
+        }
+
+        /* ── Step Panels ── */
+        .step-panel {
+            display: none;
+            animation: fadeSlideIn 0.4s ease;
+        }
+
+        .step-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── Service & Location Cards ── */
+        .choice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .choice-card {
+            background: white;
+            border: 2px solid #e8e4df;
+            border-radius: 12px;
+            padding: 1.8rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+        }
+
+        .choice-card:hover {
+            border-color: var(--ocean-light);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 78, 124, 0.12);
+        }
+
+        .choice-card.selected {
+            border-color: var(--ocean-deep);
+            background: linear-gradient(135deg, rgba(0, 78, 124, 0.04) 0%, rgba(201, 169, 97, 0.04) 100%);
+            box-shadow: 0 4px 20px rgba(0, 78, 124, 0.15);
+        }
+
+        .choice-card.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            width: 26px;
+            height: 26px;
+            background: var(--ocean-deep);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .choice-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .choice-card h3 {
+            font-size: 1.15rem;
+            color: var(--ocean-deep);
+            margin-bottom: 0.4rem;
+        }
+
+        .choice-card p {
+            font-size: 0.85rem;
+            color: var(--stone);
+            line-height: 1.5;
+        }
+
+        .choice-card .distance-badge {
+            display: inline-block;
+            margin-top: 0.6rem;
+            padding: 0.25rem 0.8rem;
+            background: rgba(201, 169, 97, 0.15);
+            color: var(--gold);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+        }
+
+        .choice-card .distance-badge.far {
+            background: rgba(220, 120, 60, 0.12);
+            color: #c0601a;
+        }
+
+        /* ── Calendar ── */
+        .calendar-wrapper {
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 6px 30px rgba(0,0,0,0.08);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .calendar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 2rem;
+            background: var(--ocean-deep);
+            color: white;
+        }
+
+        .calendar-header h3 {
+            font-size: 1.4rem;
+            color: white;
+            letter-spacing: 0.02em;
+        }
+
+        .cal-nav-btn {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cal-nav-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            padding: 1rem 1.5rem 1.5rem;
+        }
+
+        .cal-day-name {
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--stone);
+            padding: 0.8rem 0 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .cal-day {
+            text-align: center;
+            padding: 0.6rem;
+            cursor: default;
+        }
+
+        .cal-day span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .cal-day.available span {
+            cursor: pointer;
+            color: var(--concrete);
+            font-weight: 500;
+        }
+
+        .cal-day.available:hover span {
+            background: rgba(0, 78, 124, 0.1);
+            color: var(--ocean-deep);
+        }
+
+        .cal-day.selected span {
+            background: var(--ocean-deep);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(0, 78, 124, 0.3);
+        }
+
+        .cal-day.today span {
+            border: 2px solid var(--gold);
+        }
+
+        .cal-day.disabled span {
+            color: #ccc;
+        }
+
+        .cal-day.empty {
+            visibility: hidden;
+        }
+
+        /* ── Time Slots ── */
+        .slots-container {
+            margin-top: 1rem;
+        }
+
+        .slots-title {
+            font-size: 1rem;
+            color: var(--ocean-deep);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .slots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 0.8rem;
+        }
+
+        .slot-btn {
+            padding: 1rem 1.2rem;
+            background: white;
+            border: 2px solid #e8e4df;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: center;
+        }
+
+        .slot-btn:hover:not(.unavailable) {
+            border-color: var(--ocean-deep);
+            background: rgba(0, 78, 124, 0.03);
+            transform: translateY(-2px);
+        }
+
+        .slot-btn.selected {
+            border-color: var(--ocean-deep);
+            background: var(--ocean-deep);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 78, 124, 0.25);
+        }
+
+        .slot-btn.unavailable {
+            opacity: 0.4;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        .slot-btn.special-request {
+            border-style: dashed;
+            border-color: var(--gold);
+            background: rgba(201, 169, 97, 0.04);
+        }
+
+        .slot-btn.special-request:hover {
+            border-color: var(--gold);
+            background: rgba(201, 169, 97, 0.1);
+        }
+
+        .slot-btn.special-request.selected {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: white;
+            box-shadow: 0 4px 15px rgba(201, 169, 97, 0.3);
+        }
+
+        .slot-time {
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: block;
+        }
+
+        .slot-label {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 0.2rem;
+            display: block;
+        }
+
+        .slot-btn.selected .slot-label {
+            opacity: 0.9;
+        }
+
+        .half-day-notice {
+            background: rgba(220, 120, 60, 0.08);
+            border-left: 4px solid #c0601a;
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--concrete);
+        }
+
+        .half-day-notice strong {
+            color: #c0601a;
+        }
+
+        .slots-divider {
+            grid-column: 1 / -1;
+            border: none;
+            border-top: 1px dashed var(--gold);
+            margin: 0.5rem 0;
+        }
+
+        .slots-section-label {
+            grid-column: 1 / -1;
+            font-size: 0.78rem;
+            color: var(--gold);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.3rem 0;
+        }
+
+        /* ── Loading indicator for slots ── */
+        .slots-loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--stone);
+        }
+
+        .slots-loading .mini-spinner {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 3px solid #e8e4df;
+            border-top-color: var(--ocean-deep);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ── Form ── */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--ocean-deep);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.9rem 1.2rem;
+            border: 2px solid #e8e4df;
+            border-radius: 10px;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 0.95rem;
+            color: var(--concrete);
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--ocean-deep);
+            box-shadow: 0 0 0 4px rgba(0, 78, 124, 0.08);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* ── Summary ── */
+        .booking-summary {
+            background: white;
+            border-radius: 14px;
+            padding: 2.5rem;
+            box-shadow: 0 6px 30px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f0ede8;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--stone);
+            font-weight: 600;
+        }
+
+        .summary-value {
+            font-size: 1.05rem;
+            color: var(--ocean-deep);
+            font-weight: 500;
+            text-align: right;
+        }
+
+        .special-tag {
+            display: inline-block;
+            background: rgba(201, 169, 97, 0.15);
+            color: #a08530;
+            padding: 0.15rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+
+        /* ── Buttons ── */
+        .booking-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .btn-back {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: 2px solid var(--stone);
+            color: var(--stone);
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-back:hover {
+            border-color: var(--ocean-deep);
+            color: var(--ocean-deep);
+        }
+
+        .btn-next {
+            padding: 1rem 2.5rem;
+            background: var(--ocean-deep);
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            transition: all 0.3s;
+        }
+
+        .btn-next:hover {
+            background: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(201, 169, 97, 0.3);
+        }
+
+        .btn-next:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* ── Confirmation Screen ── */
+        .confirmation-screen {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .confirmation-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .confirmation-screen h2 {
+            color: var(--ocean-deep);
+            margin-bottom: 1rem;
+        }
+
+        .confirmation-screen p {
+            color: var(--stone);
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+            line-height: 1.7;
+        }
+
+        .confirmation-details {
+            background: #f8f6f3;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+            text-align: left;
+        }
+
+        /* ── Error banner ── */
+        .error-banner {
+            display: none;
+            background: #fff0f0;
+            border-left: 4px solid #d32f2f;
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: #b71c1c;
+        }
+
+        .error-banner.visible {
+            display: block;
+            animation: fadeSlideIn 0.3s ease;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .booking-stepper {
+                margin-bottom: 2rem;
+            }
+
+            .stepper-label {
+                font-size: 0.65rem;
+            }
+
+            .stepper-number {
+                width: 32px;
+                height: 32px;
+                font-size: 0.8rem;
+            }
+
+            .choice-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .calendar-grid {
+                padding: 0.5rem 0.8rem 1rem;
+            }
+
+            .cal-day span {
+                width: 32px;
+                height: 32px;
+                font-size: 0.8rem;
+            }
+
+            .slots-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .booking-actions {
+                flex-direction: column;
+            }
+
+            .btn-back, .btn-next {
+                width: 100%;
+                text-align: center;
+            }
+
+            .booking-summary {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-content">
+            <a href="index.html" class="logo-container">
+                <svg class="logo-svg" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+                    <g>
+                        <path d="M 50 80 L 80 60 L 110 80 L 110 120 L 50 120 Z" fill="none" stroke="#004e7c" stroke-width="2.5"/>
+                        <rect x="65" y="90" width="10" height="30" fill="#004e7c"/>
+                        <rect x="85" y="90" width="10" height="30" fill="#004e7c"/>
+                        <text x="140" y="90" font-family="serif" font-size="36" font-weight="300" letter-spacing="8" fill="#004e7c">PACIFIC</text>
+                        <line x1="140" y1="100" x2="450" y2="100" stroke="#c9a961" stroke-width="1"/>
+                        <text x="140" y="130" font-family="serif" font-size="28" font-weight="300" letter-spacing="12" fill="#5a6169">BUILDING</text>
+                    </g>
+                </svg>
+            </a>
+            
+            <button class="burger-menu" id="burgerBtn" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="etudes-projet.html">Études de Projet</a></li>
+                <li><a href="plans-permis.html">Plans & Permis</a></li>
+                <li><a href="entreprises-analyse.html">Entreprises & Analyse</a></li>
+                <li><a href="suivi-chantier.html">Suivi de Chantier</a></li>
+                <li><a href="rendez-vous.html" class="active">Rendez-vous</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="page-hero rdv">
+        <div class="hero-content">
+            <p class="hero-label">PRENEZ RENDEZ-VOUS</p>
+            <h1>Réservez votre<br>créneau en ligne</h1>
+            <p class="hero-description">
+                Choisissez le service souhaité, votre localisation et le créneau qui vous convient.
+            </p>
+        </div>
+    </section>
+
+    <!-- Booking System -->
+    <section class="process-section" style="padding-bottom: 6rem;">
+        <div class="container">
+            <div class="booking-container">
+
+                <!-- Error banner -->
+                <div class="error-banner" id="errorBanner"></div>
+
+                <!-- Stepper -->
+                <div class="booking-stepper">
+                    <div class="stepper-step active" data-step="1">
+                        <div class="stepper-number">1</div>
+                        <div class="stepper-label">Service</div>
+                    </div>
+                    <div class="stepper-step" data-step="2">
+                        <div class="stepper-number">2</div>
+                        <div class="stepper-label">Lieu</div>
+                    </div>
+                    <div class="stepper-step" data-step="3">
+                        <div class="stepper-number">3</div>
+                        <div class="stepper-label">Date & Heure</div>
+                    </div>
+                    <div class="stepper-step" data-step="4">
+                        <div class="stepper-number">4</div>
+                        <div class="stepper-label">Vos infos</div>
+                    </div>
+                    <div class="stepper-step" data-step="5">
+                        <div class="stepper-number">5</div>
+                        <div class="stepper-label">Confirmation</div>
+                    </div>
+                </div>
+
+                <!-- ═══ STEP 1 : Service ═══ -->
+                <div class="step-panel active" id="step1">
+                    <h2 style="text-align:center; margin-bottom: 0.5rem;">Quel service vous intéresse ?</h2>
+                    <p style="text-align:center; color: var(--stone); margin-bottom: 2rem;">Sélectionnez le type de prestation souhaitée.</p>
+
+                    <div class="choice-grid">
+                        <div class="choice-card" data-service="etude" onclick="selectService(this)">
+                            <div class="choice-icon">📋</div>
+                            <h3>Étude de projet</h3>
+                            <p>Visite, métrés, rapport, DPGF, plans 2D</p>
+                        </div>
+                        <div class="choice-card" data-service="plans" onclick="selectService(this)">
+                            <div class="choice-icon">📐</div>
+                            <h3>Plans & Permis</h3>
+                            <p>Plans seuls ou dossier de permis de construire</p>
+                        </div>
+                        <div class="choice-card" data-service="entreprises" onclick="selectService(this)">
+                            <div class="choice-icon">🔍</div>
+                            <h3>Entreprises & Analyse</h3>
+                            <p>Recherche d'entreprises, analyse des devis</p>
+                        </div>
+                        <div class="choice-card" data-service="suivi" onclick="selectService(this)">
+                            <div class="choice-icon">👷</div>
+                            <h3>Suivi de chantier</h3>
+                            <p>Supervision et pilotage des travaux</p>
+                        </div>
+                        <div class="choice-card" data-service="conseil" onclick="selectService(this)">
+                            <div class="choice-icon">💬</div>
+                            <h3>Conseil / Devis</h3>
+                            <p>Premier échange pour discuter de votre projet</p>
+                        </div>
+                    </div>
+
+                    <div class="booking-actions" style="justify-content: flex-end;">
+                        <button class="btn-next" id="btnStep1" disabled onclick="goToStep(2)">SUIVANT →</button>
+                    </div>
+                </div>
+
+                <!-- ═══ STEP 2 : Lieu ═══ -->
+                <div class="step-panel" id="step2">
+                    <h2 style="text-align:center; margin-bottom: 0.5rem;">Où se situe votre projet ?</h2>
+                    <p style="text-align:center; color: var(--stone); margin-bottom: 2rem;">La localisation détermine les créneaux disponibles.</p>
+
+                    <div class="choice-grid">
+                        <div class="choice-card" data-location="noumea" data-zone="tres-proche" onclick="selectLocation(this)">
+                            <div class="choice-icon">🏙️</div>
+                            <h3>Nouméa</h3>
+                            <p>Centre-ville et agglomération</p>
+                            <span class="distance-badge">Créneaux de 1h</span>
+                        </div>
+                        <div class="choice-card" data-location="dumbea" data-zone="tres-proche" onclick="selectLocation(this)">
+                            <div class="choice-icon">🏘️</div>
+                            <h3>Dumbéa</h3>
+                            <p>Koutio, ZAC, Auteuil...</p>
+                            <span class="distance-badge">Créneaux de 1h</span>
+                        </div>
+                        <div class="choice-card" data-location="mont-dore" data-zone="proche" onclick="selectLocation(this)">
+                            <div class="choice-icon">⛰️</div>
+                            <h3>Mont-Dore</h3>
+                            <p>Boulari, Plum, La Coulée...</p>
+                            <span class="distance-badge">Créneaux de 2h</span>
+                        </div>
+                        <div class="choice-card" data-location="paita" data-zone="proche" onclick="selectLocation(this)">
+                            <div class="choice-icon">🌄</div>
+                            <h3>Païta</h3>
+                            <p>Tontouta, centre, Savannah...</p>
+                            <span class="distance-badge">Créneaux de 2h</span>
+                        </div>
+                        <div class="choice-card" data-location="bourail" data-zone="loin" onclick="selectLocation(this)">
+                            <div class="choice-icon">🌿</div>
+                            <h3>Bourail</h3>
+                            <p>Bourail et alentours</p>
+                            <span class="distance-badge far">Demi-journée requise</span>
+                        </div>
+                        <div class="choice-card" data-location="autre" data-zone="autre" onclick="selectLocation(this)">
+                            <div class="choice-icon">📍</div>
+                            <h3>Autre commune</h3>
+                            <p>Nous contacter pour vérifier la disponibilité</p>
+                            <span class="distance-badge far">Nous contacter</span>
+                        </div>
+                    </div>
+
+                    <div class="booking-actions">
+                        <button class="btn-back" onclick="goToStep(1)">← RETOUR</button>
+                        <button class="btn-next" id="btnStep2" disabled onclick="goToStep(3)">SUIVANT →</button>
+                    </div>
+                </div>
+
+                <!-- ═══ STEP 3 : Date & Heure ═══ -->
+                <div class="step-panel" id="step3">
+                    <h2 style="text-align:center; margin-bottom: 0.5rem;">Choisissez votre créneau</h2>
+                    <p style="text-align:center; color: var(--stone); margin-bottom: 2rem;" id="slotExplanation">Sélectionnez un jour puis un horaire disponible.</p>
+
+                    <div id="halfDayNotice" class="half-day-notice" style="display:none;">
+                        <strong>📍 Zone éloignée :</strong> En raison de la distance, les rendez-vous sur cette commune sont organisés par demi-journée (matin ou après-midi).
+                    </div>
+
+                    <div class="calendar-wrapper">
+                        <div class="calendar-header">
+                            <button class="cal-nav-btn" onclick="changeMonth(-1)">‹</button>
+                            <h3 id="calendarTitle">Février 2026</h3>
+                            <button class="cal-nav-btn" onclick="changeMonth(1)">›</button>
+                        </div>
+                        <div class="calendar-grid" id="calendarGrid"></div>
+                    </div>
+
+                    <div class="slots-container" id="slotsContainer" style="display:none;">
+                        <p class="slots-title" id="slotsTitle">Créneaux disponibles pour le ...</p>
+                        <div class="slots-grid" id="slotsGrid"></div>
+                    </div>
+
+                    <div class="booking-actions">
+                        <button class="btn-back" onclick="goToStep(2)">← RETOUR</button>
+                        <button class="btn-next" id="btnStep3" disabled onclick="goToStep(4)">SUIVANT →</button>
+                    </div>
+                </div>
+
+                <!-- ═══ STEP 4 : Infos client ═══ -->
+                <div class="step-panel" id="step4">
+                    <h2 style="text-align:center; margin-bottom: 0.5rem;">Vos coordonnées</h2>
+                    <p style="text-align:center; color: var(--stone); margin-bottom: 2rem;">Pour que nous puissions vous recontacter et confirmer le rendez-vous.</p>
+
+                    <div class="booking-summary" style="margin-bottom: 2rem; background: #f8f6f3;">
+                        <div class="summary-row">
+                            <span class="summary-label">Service</span>
+                            <span class="summary-value" id="summaryService">—</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Lieu</span>
+                            <span class="summary-value" id="summaryLocation">—</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Date & Heure</span>
+                            <span class="summary-value" id="summaryDatetime">—</span>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="clientNom">Nom *</label>
+                            <input type="text" id="clientNom" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="clientPrenom">Prénom *</label>
+                            <input type="text" id="clientPrenom" placeholder="Votre prénom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="clientTel">Téléphone *</label>
+                            <input type="tel" id="clientTel" placeholder="XX XX XX" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="clientEmail">Email *</label>
+                            <input type="email" id="clientEmail" placeholder="votre@email.nc" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="clientAdresse">Adresse du projet</label>
+                            <input type="text" id="clientAdresse" placeholder="Adresse ou lot du projet">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="clientMessage">Description du projet (facultatif)</label>
+                            <textarea id="clientMessage" placeholder="Décrivez brièvement votre projet, vos besoins, vos questions..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="booking-actions">
+                        <button class="btn-back" onclick="goToStep(3)">← RETOUR</button>
+                        <button class="btn-next" id="btnStep4" onclick="goToStep(5)">CONFIRMER LE RDV →</button>
+                    </div>
+                </div>
+
+                <!-- ═══ STEP 5 : Confirmation ═══ -->
+                <div class="step-panel" id="step5">
+                    <div class="confirmation-screen">
+                        <div class="confirmation-icon">✅</div>
+                        <h2>Rendez-vous confirmé !</h2>
+                        <p>
+                            Votre rendez-vous a été enregistré dans notre agenda. 
+                            Vous recevrez une confirmation sous peu.
+                        </p>
+                        <div class="confirmation-details" id="confirmationDetails"></div>
+                        <div class="cta-buttons">
+                            <a href="index.html" class="btn-primary">RETOUR À L'ACCUEIL</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 PACIFIC BUILDING</p>
+        <p style="margin-top: 0.5rem;">Économiste de la Construction</p>
+    </footer>
+
+    <script>
+        // ╔══════════════════════════════════════╗
+        // ║  CONFIGURATION - À MODIFIER          ║
+        // ╚══════════════════════════════════════╝
+        const CONFIG = {
+            // URL de votre Google Apps Script déployé
+            // (voir google-apps-script.js pour les instructions)
+            APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxMRUdq4TQvnKP0YRGqgJmsDPJBUIF7l9HUwnkEilqe7MBHgt83Hf42gh2d2T58Kg67/exec',
+
+            // Plage horaire pour les RDV standards
+            RDV_START: 11,  // 11h00
+            RDV_END: 15,    // 15h00 (dernier créneau possible)
+
+            // Durée des créneaux par défaut (en heures)
+            SLOT_DURATION: 2,
+
+            // Jours de travail (0=Dim, 1=Lun ... 6=Sam)
+            WORK_DAYS: [1, 2, 3, 4, 5], // Lun-Ven
+        };
+
+        // ╔══════════════════════════════════════╗
+        // ║  STATE                                ║
+        // ╚══════════════════════════════════════╝
+        let state = {
+            currentStep: 1,
+            service: null,
+            serviceName: '',
+            location: null,
+            locationName: '',
+            zone: null,
+            selectedDate: null,
+            selectedSlot: null,
+            slotLabel: '',
+            isSpecialRequest: false,
+            calendarMonth: new Date().getMonth(),
+            calendarYear: new Date().getFullYear(),
+            busySlots: [],
+        };
+
+        const MOIS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+        const JOURS_COURTS = ['D','L','M','M','J','V','S'];
+
+        const SERVICE_NAMES = {
+            'etude': 'Étude de projet',
+            'plans': 'Plans & Permis',
+            'entreprises': 'Entreprises & Analyse',
+            'suivi': 'Suivi de chantier',
+            'conseil': 'Conseil / Devis'
+        };
+
+        const LOCATION_NAMES = {
+            'noumea': 'Nouméa',
+            'dumbea': 'Dumbéa',
+            'mont-dore': 'Mont-Dore',
+            'paita': 'Païta',
+            'bourail': 'Bourail',
+            'autre': 'Autre commune'
+        };
+
+        // ╔══════════════════════════════════════╗
+        // ║  ERROR HANDLING                       ║
+        // ╚══════════════════════════════════════╝
+        function showError(msg) {
+            const banner = document.getElementById('errorBanner');
+            banner.textContent = msg;
+            banner.classList.add('visible');
+            setTimeout(() => banner.classList.remove('visible'), 6000);
+        }
+
+        function hideError() {
+            document.getElementById('errorBanner').classList.remove('visible');
+        }
+
+        // ╔══════════════════════════════════════╗
+        // ║  NAVIGATION                           ║
+        // ╚══════════════════════════════════════╝
+        function goToStep(step) {
+            hideError();
+
+            if (step === 2 && !state.service) return;
+            if (step === 3 && !state.location) return;
+            if (step === 4 && (!state.selectedDate || !state.selectedSlot)) return;
+            if (step === 5) {
+                if (!validateForm()) return;
+                submitBooking();
+                return; // submitBooking gère la navigation
+            }
+
+            if (step === 3 && state.zone === 'autre') {
+                window.location.href = 'index.html#contact';
+                return;
+            }
+
+            state.currentStep = step;
+
+            document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+
+            document.querySelectorAll('.stepper-step').forEach(s => {
+                const sStep = parseInt(s.dataset.step);
+                s.classList.remove('active', 'done');
+                if (sStep === step) s.classList.add('active');
+                else if (sStep < step) s.classList.add('done');
+            });
+
+            if (step === 3) {
+                initCalendar();
+                if (state.zone === 'loin') {
+                    document.getElementById('halfDayNotice').style.display = 'block';
+                    document.getElementById('slotExplanation').textContent = 'Sélectionnez un jour puis choisissez matin ou après-midi.';
+                } else if (state.zone === 'tres-proche') {
+                    document.getElementById('slotExplanation').textContent = 'Créneaux de 1h entre 11h et 15h. Horaire spécifique possible sur demande.';
+                    document.getElementById('halfDayNotice').style.display = 'none';
+                } else {
+                    document.getElementById('slotExplanation').textContent = 'Créneaux de 2h entre 11h et 15h. Horaire spécifique possible sur demande.';
+                    document.getElementById('halfDayNotice').style.display = 'none';
+                }
+            }
+
+            if (step === 4) updateSummary();
+
+            window.scrollTo({ top: 300, behavior: 'smooth' });
+        }
+
+        // ╔══════════════════════════════════════╗
+        // ║  STEP 1 : SERVICE                     ║
+        // ╚══════════════════════════════════════╝
+        function selectService(card) {
+            document.querySelectorAll('#step1 .choice-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            state.service = card.dataset.service;
+            state.serviceName = SERVICE_NAMES[state.service];
+            document.getElementById('btnStep1').disabled = false;
+        }
+
+        // ╔══════════════════════════════════════╗
+        // ║  STEP 2 : LOCATION                    ║
+        // ╚══════════════════════════════════════╝
+        function selectLocation(card) {
+            document.querySelectorAll('#step2 .choice-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            state.location = card.dataset.location;
+            state.locationName = LOCATION_NAMES[state.location];
+            state.zone = card.dataset.zone;
+
+            const btn = document.getElementById('btnStep2');
+            btn.disabled = false;
+            btn.textContent = state.zone === 'autre' ? 'NOUS CONTACTER →' : 'SUIVANT →';
+        }
+
+        // ╔══════════════════════════════════════╗
+        // ║  STEP 3 : CALENDAR                    ║
+        // ╚══════════════════════════════════════╝
+        function initCalendar() {
+            renderCalendar();
+            state.selectedDate = null;
+            state.selectedSlot = null;
+            state.isSpecialRequest = false;
+            document.getElementById('slotsContainer').style.display = 'none';
+            document.getElementById('btnStep3').disabled = true;
+        }
+
+        function renderCalendar() {
+            const year = state.calendarYear;
+            const month = state.calendarMonth;
+            const today = new Date();
+            today.setHours(0,0,0,0);
+
+            document.getElementById('calendarTitle').textContent = MOIS[month] + ' ' + year;
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            let html = '';
+            JOURS_COURTS.forEach(j => {
+                html += `<div class="cal-day-name">${j}</div>`;
+            });
+
+            for (let i = 0; i < firstDay; i++) {
+                html += '<div class="cal-day empty"><span></span></div>';
+            }
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const date = new Date(year, month, d);
+                const dayOfWeek = date.getDay();
+                const isWorkDay = CONFIG.WORK_DAYS.includes(dayOfWeek);
+                const isPast = date < today;
+                const isToday = date.getTime() === today.getTime();
+                const isSelected = state.selectedDate &&
+                    date.getDate() === state.selectedDate.getDate() &&
+                    date.getMonth() === state.selectedDate.getMonth() &&
+                    date.getFullYear() === state.selectedDate.getFullYear();
+
+                let classes = 'cal-day';
+                if (isToday) classes += ' today';
+                if (!isWorkDay || isPast) classes += ' disabled';
+                else classes += ' available';
+                if (isSelected) classes += ' selected';
+
+                const onclick = (!isWorkDay || isPast) ? '' : `onclick="selectDate(${year},${month},${d})"`;
+                html += `<div class="${classes}" ${onclick}><span>${d}</span></div>`;
+            }
+
+            document.getElementById('calendarGrid').innerHTML = html;
+        }
+
+        function changeMonth(delta) {
+            state.calendarMonth += delta;
+            if (state.calendarMonth > 11) { state.calendarMonth = 0; state.calendarYear++; }
+            else if (state.calendarMonth < 0) { state.calendarMonth = 11; state.calendarYear--; }
+            renderCalendar();
+        }
+
+        function selectDate(year, month, day) {
+            state.selectedDate = new Date(year, month, day);
+            state.selectedSlot = null;
+            state.isSpecialRequest = false;
+            document.getElementById('btnStep3').disabled = true;
+            renderCalendar();
+            generateSlots();
+        }
+
+        function generateSlots() {
+            const container = document.getElementById('slotsContainer');
+            const grid = document.getElementById('slotsGrid');
+            const title = document.getElementById('slotsTitle');
+
+            if (!state.selectedDate) { container.style.display = 'none'; return; }
+
+            const dateStr = state.selectedDate.toLocaleDateString('fr-FR', {
+                weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+            });
+            title.textContent = 'Créneaux disponibles — ' + dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+
+            // Afficher loading
+            grid.innerHTML = '<div class="slots-loading" style="grid-column:1/-1;"><span class="mini-spinner"></span> Vérification des disponibilités...</div>';
+            container.style.display = 'block';
+
+            // Charger les disponibilités puis afficher les créneaux
+            fetchAvailability().then(() => {
+                let html = '';
+
+                if (state.zone === 'loin') {
+                    // Bourail : demi-journées
+                    html += '<div class="slots-section-label">📍 Créneaux Bourail (demi-journée)</div>';
+                    html += createSlotButton('08:00', '08:00 – 12:00', 'Matin', false);
+                    html += createSlotButton('13:00', '13:00 – 17:00', 'Après-midi', false);
+                } else if (state.zone === 'tres-proche') {
+                    // Nouméa, Dumbéa : créneaux de 1h entre 11h et 15h
+                    html += '<div class="slots-section-label">🕐 Créneaux disponibles (1h)</div>';
+                    for (let h = CONFIG.RDV_START; h <= CONFIG.RDV_END; h++) {
+                        const start = String(h).padStart(2, '0') + ':00';
+                        const end = String(h + 1).padStart(2, '0') + ':00';
+                        html += createSlotButton(start, start + ' – ' + end, '', false);
+                    }
+                    // Demande spécifique
+                    html += '<hr class="slots-divider">';
+                    html += '<div class="slots-section-label">⏰ Autre horaire</div>';
+                    html += createSlotButton('special', 'Horaire spécifique', 'En dehors de 11h–15h', true);
+                } else {
+                    // Mont-Dore, Païta : créneaux de 2h entre 11h et 15h
+                    html += '<div class="slots-section-label">🕐 Créneaux disponibles (2h)</div>';
+                    for (let h = CONFIG.RDV_START; h <= CONFIG.RDV_END - CONFIG.SLOT_DURATION; h += CONFIG.SLOT_DURATION) {
+                        const start = String(h).padStart(2, '0') + ':00';
+                        const end = String(h + CONFIG.SLOT_DURATION).padStart(2, '0') + ':00';
+                        html += createSlotButton(start, start + ' – ' + end, '', false);
+                    }
+                    // Demande spécifique
+                    html += '<hr class="slots-divider">';
+                    html += '<div class="slots-section-label">⏰ Autre horaire</div>';
+                    html += createSlotButton('special', 'Horaire spécifique', 'En dehors de 11h–15h', true);
+                }
+
+                grid.innerHTML = html;
+                markUnavailableSlots();
+            });
+        }
+
+        function createSlotButton(time, label, subLabel, isSpecial) {
+            const specialClass = isSpecial ? ' special-request' : '';
+            return `<div class="slot-btn${specialClass}" data-time="${time}" data-special="${isSpecial}" onclick="selectSlot(this)">
+                        <span class="slot-time">${label}</span>
+                        ${subLabel ? `<span class="slot-label">${subLabel}</span>` : ''}
+                    </div>`;
+        }
+
+        function selectSlot(btn) {
+            if (btn.classList.contains('unavailable')) return;
+
+            document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+
+            state.selectedSlot = btn.dataset.time;
+            state.slotLabel = btn.querySelector('.slot-time').textContent;
+            state.isSpecialRequest = btn.dataset.special === 'true';
+            document.getElementById('btnStep3').disabled = false;
+        }
+
+        // ╔══════════════════════════════════════╗
+        // ║  GOOGLE APPS SCRIPT INTEGRATION       ║
+        // ╚══════════════════════════════════════╝
+        async function fetchAvailability() {
+            if (CONFIG.APPS_SCRIPT_URL === 'VOTRE_URL_APPS_SCRIPT') {
+                console.log('⚠️ Apps Script non configuré — tous les créneaux affichés comme disponibles.');
+                state.busySlots = [];
+                return;
+            }
+
+            try {
+                const dateStr = state.selectedDate.getFullYear() + '-' +
+                    String(state.selectedDate.getMonth() + 1).padStart(2, '0') + '-' +
+                    String(state.selectedDate.getDate()).padStart(2, '0');
+
+                const url = CONFIG.APPS_SCRIPT_URL + '?action=getAvailability&date=' + dateStr;
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if (data.error) {
+                    console.warn('Erreur API:', data.error);
+                    state.busySlots = [];
+                    return;
+                }
+
+                state.busySlots = data.busySlots || [];
+                console.log(`📅 ${data.totalEvents} événement(s) trouvé(s) pour le ${dateStr}`);
+            } catch (err) {
+                console.warn('Impossible de vérifier le calendrier:', err);
+                state.busySlots = [];
+            }
+        }
+
+        function markUnavailableSlots() {
+            if (state.busySlots.length === 0) return;
+
+            document.querySelectorAll('.slot-btn:not(.special-request)').forEach(btn => {
+                const slotTime = btn.dataset.time;
+                if (slotTime === 'special') return;
+
+                const [slotH, slotM] = slotTime.split(':').map(Number);
+
+                let slotDuration;
+                if (state.zone === 'loin') slotDuration = 4;
+                else if (state.zone === 'tres-proche') slotDuration = 1;
+                else slotDuration = CONFIG.SLOT_DURATION;
+
+                const slotStart = new Date(state.selectedDate);
+                slotStart.setHours(slotH, slotM, 0, 0);
+                const slotEnd = new Date(slotStart);
+                slotEnd.setHours(slotH + slotDuration);
+
+                const isOccupied = state.busySlots.some(event => {
+                    if (event.allDay) return true;
+                    const evStart = new Date(event.start);
+                    const evEnd = new Date(event.end);
+                    return evStart < slotEnd && evEnd > slotStart;
+                });
+
+                if (isOccupied) {
+                    btn.classList.add('unavailable');
+                    const existingLabel = btn.querySelector('.slot-label');
+                    if (existingLabel) {
+                        existingLabel.textContent = 'Indisponible';
+                        existingLabel.style.color = '#c0601a';
+                    } else {
+                        btn.innerHTML += '<span class="slot-label" style="color:#c0601a;">Indisponible</span>';
+                    }
+                }
+            });
+        }
+
+        async function createBookingInCalendar(bookingData) {
+            if (CONFIG.APPS_SCRIPT_URL === 'VOTRE_URL_APPS_SCRIPT') {
+                console.log('⚠️ Apps Script non configuré — RDV non synchronisé.');
+                return { success: true };
+            }
+
+            try {
+                const response = await fetch(CONFIG.APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain' }, // Apps Script CORS
+                    body: JSON.stringify({
+                        action: 'createBooking',
+                        ...bookingData
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.error) {
+                    if (data.conflict) {
+                        showError('Ce créneau vient d\'être réservé. Veuillez en choisir un autre.');
+                        return { success: false, conflict: true };
+                    }
+                    showError('Erreur lors de la réservation : ' + data.error);
+                    return { success: false };
+                }
+
+                return { success: true, eventId: data.eventId };
+            } catch (err) {
+                console.error('Erreur réseau:', err);
+                showError('Erreur de connexion. Veuillez réessayer.');
+                return { success: false };
+            }
+        }
+
+        // ╔══════════════════════════════════════╗
+        // ║  STEP 4 : FORM                        ║
+        // ╚══════════════════════════════════════╝
+        function updateSummary() {
+            document.getElementById('summaryService').textContent = state.serviceName;
+            document.getElementById('summaryLocation').textContent = state.locationName;
+
+            const dateStr = state.selectedDate.toLocaleDateString('fr-FR', {
+                weekday: 'long', day: 'numeric', month: 'long'
+            });
+
+            let datetimeHtml = dateStr.charAt(0).toUpperCase() + dateStr.slice(1) + ' — ' + state.slotLabel;
+            if (state.isSpecialRequest) {
+                datetimeHtml += '<span class="special-tag">Demande spécifique</span>';
+            }
+            document.getElementById('summaryDatetime').innerHTML = datetimeHtml;
+        }
+
+        function validateForm() {
+            const nom = document.getElementById('clientNom').value.trim();
+            const prenom = document.getElementById('clientPrenom').value.trim();
+            const tel = document.getElementById('clientTel').value.trim();
+            const email = document.getElementById('clientEmail').value.trim();
+
+            if (!nom || !prenom || !tel || !email) {
+                showError('Veuillez remplir tous les champs obligatoires (*).');
+                return false;
+            }
+            if (!email.includes('@')) {
+                showError('Veuillez entrer une adresse email valide.');
+                return false;
+            }
+            return true;
+        }
+
+        // ╔══════════════════════════════════════╗
+        // ║  STEP 5 : SUBMIT                      ║
+        // ╚══════════════════════════════════════╝
+        async function submitBooking() {
+            const nom = document.getElementById('clientNom').value.trim();
+            const prenom = document.getElementById('clientPrenom').value.trim();
+            const tel = document.getElementById('clientTel').value.trim();
+            const email = document.getElementById('clientEmail').value.trim();
+            const adresse = document.getElementById('clientAdresse').value.trim();
+            const message = document.getElementById('clientMessage').value.trim();
+
+            // Calculer début / fin
+            let startDate, endDate;
+
+            if (state.isSpecialRequest) {
+                // Demande spécifique : on met un créneau placeholder 9h-10h
+                startDate = new Date(state.selectedDate);
+                startDate.setHours(9, 0, 0, 0);
+                endDate = new Date(startDate);
+                endDate.setHours(10);
+            } else {
+                const [h, m] = state.selectedSlot.split(':').map(Number);
+                startDate = new Date(state.selectedDate);
+                startDate.setHours(h, m, 0, 0);
+                endDate = new Date(startDate);
+
+                let duration;
+                if (state.zone === 'loin') duration = 4;
+                else if (state.zone === 'tres-proche') duration = 1;
+                else duration = CONFIG.SLOT_DURATION;
+
+                endDate.setHours(h + duration);
+            }
+
+            const bookingData = {
+                service: state.serviceName,
+                location: state.locationName,
+                date: state.selectedDate.toLocaleDateString('fr-FR'),
+                slot: state.slotLabel,
+                isSpecialRequest: state.isSpecialRequest,
+                nom, prenom, tel, email, adresse,
+                message: state.isSpecialRequest
+                    ? '[DEMANDE SPÉCIFIQUE – Horaire hors 11h-15h] ' + (message || 'Le client souhaite un horaire en dehors de la plage 11h–15h.')
+                    : message,
+                startDateTime: startDate.toISOString(),
+                endDateTime: endDate.toISOString()
+            };
+
+            // Désactiver le bouton pendant l'envoi
+            const btnSubmit = document.getElementById('btnStep4');
+            btnSubmit.disabled = true;
+            btnSubmit.textContent = 'Envoi en cours...';
+
+            // Créer l'événement dans Google Calendar
+            const result = await createBookingInCalendar(bookingData);
+
+            if (!result.success) {
+                btnSubmit.disabled = false;
+                btnSubmit.textContent = 'CONFIRMER LE RDV →';
+                if (result.conflict) goToStep(3);
+                return;
+            }
+
+            // Afficher confirmation (step 5)
+            state.currentStep = 5;
+            document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('step5').classList.add('active');
+            document.querySelectorAll('.stepper-step').forEach(s => {
+                const sStep = parseInt(s.dataset.step);
+                s.classList.remove('active', 'done');
+                if (sStep === 5) s.classList.add('active');
+                else s.classList.add('done');
+            });
+
+            const dateStr = state.selectedDate.toLocaleDateString('fr-FR', {
+                weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+            });
+
+            document.getElementById('confirmationDetails').innerHTML = `
+                <div class="summary-row">
+                    <span class="summary-label">Service</span>
+                    <span class="summary-value">${state.serviceName}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Lieu</span>
+                    <span class="summary-value">${state.locationName}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Date</span>
+                    <span class="summary-value">${dateStr.charAt(0).toUpperCase() + dateStr.slice(1)}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Horaire</span>
+                    <span class="summary-value">${state.slotLabel}${state.isSpecialRequest ? ' <span class="special-tag">À confirmer</span>' : ''}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Contact</span>
+                    <span class="summary-value">${prenom} ${nom}<br>${tel}</span>
+                </div>
+            `;
+
+            window.scrollTo({ top: 300, behavior: 'smooth' });
+        }
+
+        // ╔══════════════════════════════════════╗
+        // ║  NAVIGATION & MENU                    ║
+        // ╚══════════════════════════════════════╝
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const burgerBtn = document.getElementById('burgerBtn');
+            navLinks.classList.toggle('active');
+            burgerBtn.classList.toggle('active');
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                const navLinks = document.getElementById('navLinks');
+                const burgerBtn = document.getElementById('burgerBtn');
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    burgerBtn.classList.remove('active');
+                }
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
